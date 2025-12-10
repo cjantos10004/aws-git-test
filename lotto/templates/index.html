@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django 로또</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; text-align: center; background-color: #092e20; color: white; margin-top: 50px; }
+        .container { background: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 15px; display: inline-block; backdrop-filter: blur(10px); }
+        h1 { margin-bottom: 30px; text-shadow: 2px 2px 4px #000; }
+        .ball-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; min-height: 60px; }
+        .ball {
+            width: 50px; height: 50px; border-radius: 50%;
+            background-color: #eee; color: #333;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 20px;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2);
+        }
+        .ball.y1 { background-color: #fbc400; color: white; }
+        .ball.y2 { background-color: #69c8f2; color: white; }
+        .ball.y3 { background-color: #ff7272; color: white; }
+        .ball.y4 { background-color: #aaa; color: white; }
+        .ball.y5 { background-color: #b0d840; color: white; }
+        button {
+            padding: 15px 30px; font-size: 18px; cursor: pointer;
+            background-color: #2ea44f; color: white; border: none; border-radius: 5px;
+            font-weight: bold;
+        }
+        button:hover { background-color: #2c974b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Django Lotto Server</h1>
+        <div class="ball-container" id="result">
+            <div style="line-height:50px; color:#ccc;">버튼을 눌러주세요</div>
+        </div>
+        <button onclick="generateLotto()">번호 생성</button>
+    </div>
+
+    <script>
+        function generateLotto() {
+            const numbers = [];
+            while (numbers.length < 6) {
+                const num = Math.floor(Math.random() * 45) + 1;
+                if (!numbers.includes(num)) { numbers.push(num); }
+            }
+            numbers.sort((a, b) => a - b);
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '';
+            numbers.forEach(num => {
+                const ball = document.createElement('div');
+                ball.className = 'ball ' + getBallColor(num);
+                ball.innerText = num;
+                resultDiv.appendChild(ball);
+            });
+        }
+        function getBallColor(num) {
+            if (num <= 10) return 'y1';
+            if (num <= 20) return 'y2';
+            if (num <= 30) return 'y3';
+            if (num <= 40) return 'y4';
+            return 'y5';
+        }
+    </script>
+</body>
+</html>
